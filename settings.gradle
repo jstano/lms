@@ -1,0 +1,29 @@
+buildscript {
+   repositories {
+      mavenLocal()
+      mavenCentral()
+      gradlePluginPortal()
+      maven {
+         name 'unifocus-maven'
+         url unifocusMavenUrl
+         credentials {
+            username unifocusMavenUsername
+            password unifocusMavenPassword
+         }
+      }
+   }
+
+   dependencies {
+      classpath "com.unifocus:gradle-plugins-bom:${gradlePluginsVersion}"
+   }
+}
+
+apply plugin: 'unifocus-settings'
+
+settings {
+   buildCachePrefix = "taps"
+}
+
+//include 'forecaster'
+include 'planner'
+//include 'scheduler'

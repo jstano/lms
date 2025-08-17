@@ -1,0 +1,313 @@
+apply plugin: 'unifocus-java-module'
+
+project.tasks.withType(ProcessResources.class) { processResources ->
+   processResources.setDuplicatesStrategy(DuplicatesStrategy.INCLUDE)
+}
+
+dependencies {
+   api enforcedPlatform("com.unifocus:rms-dependencies:${rmsDependenciesVersion}")
+
+   compileOnly 'javax.servlet:javax.servlet-api'
+   compileOnly 'javax.servlet.jsp:javax.servlet.jsp-api'
+   compileOnly 'org.apache.tomcat:tomcat-catalina'
+
+   testImplementation 'javax.servlet:javax.servlet-api'
+   testImplementation 'javax.servlet.jsp:javax.servlet.jsp-api'
+   testImplementation 'org.apache.tomcat:tomcat-catalina'
+
+   api 'com.unifocus:framework-datasources'
+   api 'com.unifocus:framework-domain-module'
+   api 'com.unifocus:framework-domain-data-access-impl-spring-data'
+   api 'com.unifocus:framework-email'
+   api 'com.unifocus:framework-encryption'
+   api 'com.unifocus:framework-excel'
+   api 'com.unifocus:framework-gensql'
+   api 'com.unifocus:framework-hibernate'
+   api 'com.unifocus:framework-httpclient'
+   api 'com.unifocus:framework-jdbc'
+   api 'com.unifocus:framework-joda'
+   api 'com.unifocus:framework-services-impl'
+   api 'com.unifocus:framework-services-web'
+   api 'com.unifocus:framework-services-correlation'
+   api 'com.unifocus:framework-servlet-impl'
+   api 'com.unifocus:framework-spring-tx'
+
+   api project(":common")
+   api project(":tbx")
+
+   api "com.unifocus:rms-security-services-api:${rmsSecurityVersion}"
+
+   api "com.unifocus:uniportal-support-api-authentication:${uniportalSupportVersion}"
+   api "com.unifocus:uniportal-support-api-data-sources:${uniportalSupportVersion}"
+   api "com.unifocus:uniportal-support-api-domain-events:${uniportalSupportVersion}"
+   api "com.unifocus:uniportal-support-api-uniportal-legacy:${uniportalSupportVersion}"
+   api "com.unifocus:uniportal-support-api-preferences:${uniportalSupportVersion}"
+   api "com.unifocus:uniportal-support-api-security-context:${uniportalSupportVersion}"
+   api "com.unifocus:notify-port-command-service-provider-api:${notifyVersion}"
+   api "com.unifocus:notify-port-query-service-provider-api:${notifyVersion}"
+   api "com.unifocus:singularity-support-api:${singularitySupportVersion}"
+   api "com.unifocus:singularity-support-application-services:${singularitySupportVersion}"
+   api "com.unifocus:task-manager-remote-service-provider-api:${taskManagerServiceProviderApiVersion}"
+   api "com.unifocus:task-manager-sdk:${taskManagerSdkVersion}"
+   api "com.unifocus:artifact-repository-sdk-application-modules:${artifactRepositorySdkVersion}"
+   api "com.unifocus:artifact-repository-sdk-api:${artifactRepositorySdkVersion}"
+
+   api "com.unifocus:notify-message-sender-sdk:${notifySDKVersion}"
+   api "com.unifocus:uniportal-remote-command-service-provider-api:${uniportalCommandServiceProviderApiVersion}"
+   api "com.unifocus:uniportal-remote-query-service-provider-api:${uniportalQueryServiceProviderApiVersion}"
+
+   api "com.unifocus:task-manager-remote-service-provider-api:${taskManagerServiceProviderApiVersion}"
+   api "com.unifocus:task-manager-sdk:${taskManagerSdkVersion}"
+   api "com.unifocus:artifact-repository-sdk-application-modules:${artifactRepositorySdkVersion}"
+   api "com.unifocus:artifact-repository-sdk-api:${artifactRepositorySdkVersion}"
+
+   api 'org.springframework:spring-oxm'
+
+   // unifocus specific dependencies
+   api 'com.unifocus:hrnetsoap:1.0'
+
+   // swing gui specific dependencies
+   api 'org.jdesktop:animation'
+   api 'org.jdesktop:animation-timing'
+   api 'org.jdesktop:beansbinding'
+   api 'org.pushingpixels:flamingo'
+   api 'org.pushingpixels:trident'
+   api 'com.jgoodies:forms'
+   api 'com.klg:jclass'
+   api 'net.java.dev.jna:jna'
+   api 'net.java.dev.jna:jna-platform'
+   api 'javax.jnlp:jnlp'
+   api 'org.jvnet:lafplugin'
+   api 'com.miglayout:miglayout-swing'
+   api 'com.btr:proxy.vole'
+   api 'org.jdesktop:swing.layout'
+   api 'org.swinglabs:swingx'
+   api 'com.jidesoft:jide-common'
+   api 'com.jidesoft:jide-components'
+   api 'com.jidesoft:jide-grids'
+   api 'com.jidesoft:jide-plaf-jdk7'
+
+   // jxbrowser dependencies
+   api 'com.teamdev:jxbrowser'
+   api 'com.teamdev:jxbrowser-license'
+
+   def os = System.getProperty('os.name').toLowerCase()
+   if (os.contains('windows')) {
+      if (System.getProperty('os.arch') == 'amd64') {
+         api 'com.teamdev:jxbrowser-win64'
+      }
+      else {
+         api 'com.teamdev:jxbrowser-win32'
+      }
+   }
+   else if (os.contains('mac')) {
+      api 'com.teamdev:jxbrowser-mac'
+   }
+   else if (os.contains('linux')) {
+      api 'com.teamdev:jxbrowser-linux64'
+   }
+
+   // server side specific dependencies (some of these are also used by the swing gui)
+   api 'com.sun.xml.fastinfoset:FastInfoset'
+   api 'antlr:antlr'
+   api 'org.antlr:antlr'
+   api 'aopalliance:aopalliance'
+   api 'org.apache.james:apache-mime4j'
+
+   // needed by sree_pro
+   api 'batik:batik-awt-util'
+   api 'batik:batik-dom'
+   api 'batik:batik-svggen'
+   api 'batik:batik-util'
+   api 'batik:batik-xml'
+
+   // misc dependencies
+   api 'com.internetitem:logback-elasticsearch-appender'
+   api 'net.logstash.logback:logstash-logback-encoder'
+
+   api 'commons-beanutils:commons-beanutils-core'
+   api 'commons-cli:commons-cli'
+   api 'commons-collections:commons-collections'
+   api 'commons-configuration:commons-configuration'
+   api 'commons-dbcp:commons-dbcp'
+   api 'commons-dbutils:commons-dbutils'
+   api 'commons-digester:commons-digester'
+   api 'commons-el:commons-el'
+   api 'commons-fileupload:commons-fileupload'
+   api 'org.apache.commons:commons-math'
+   api 'commons-net:commons-net'
+   api 'commons-pool:commons-pool'
+   api 'commons-validator:commons-validator'
+   api 'org.apache.commons:commons-email'
+
+   api 'org.apache.cxf:cxf'
+   api 'org.xbill:dnsjava'
+
+   api 'dom4j:dom4j'
+   api 'net.sf.ehcache:ehcache'
+   api 'com.google.guava:guava'
+   api 'org.javassist:javassist'
+
+   api 'ecs:ecs'
+
+   api 'inetsoft:etools'
+   api 'inetsoft:sree_pro'
+
+   api 'com.github.librepdf:openpdf'
+
+   api 'org.codehaus.jackson:jackson-core-asl'
+   api 'org.codehaus.jackson:jackson-mapper-asl'
+   api 'org.codehaus.jackson:jackson-jaxrs'
+
+   api 'oro:oro'
+   api 'jakarta-regexp:jakarta-regexp'
+   api 'javax.xml:jaxb-api'
+   api 'javax.xml:jaxb-impl'
+   api 'jaxen:jaxen'
+   api 'jcifs:jcifs'
+   api 'org.jfree:jcommon'
+   api 'org.jfree:jfreechart'
+   api 'jdom:jdom'
+
+   api 'com.sun.jersey:jersey-core'
+   api 'com.sun.jersey:jersey-json'
+   api 'com.sun.jersey.contribs:jersey-multipart'
+   api 'com.sun.jersey:jersey-server'
+   api 'com.sun.jersey:jersey-servlet'
+   api 'com.sun.jersey.contribs:jersey-spring'
+
+   api 'org.codehaus.jettison:jettison'
+   api 'com.l2fprod-common:l2fprod-common-shared'
+   api 'com.l2fprod-common:l2fprod-common-sheet'
+   api 'org.codehaus.mvel:mvel'
+
+   api 'org.apache.myfaces.core:myfaces-api'
+   api 'org.apache.myfaces.core:myfaces-impl'
+
+   api 'org.apache.neethi:neethi'
+   api 'org.objenesis:objenesis'
+   api 'org.aspectj:aspectjweaver'
+   api 'opensymphony:oscache'
+   api 'net.sourceforge.pjl-comp-filter:pjl-comp-filter'
+
+   api 'org.quartz-scheduler:quartz'
+
+   api 'org.reflections:reflections'
+   api 'xalan:serializer'
+   api 'simple-jndi:simple-jndi'
+   api 'com.javadocmd:simplelatlng'
+   api 'com.googlecode.siren4j:siren4j'
+   api 'com.ecyrd.speed4j:speed4j'
+
+   api 'sslext:sslext'
+   api 'org.apache.taglibs:taglibs-standard-impl'
+   api 'org.apache.taglibs:taglibs-standard-jstlel'
+   api 'stax:stax'
+   api 'stax:stax-api'
+   api 'struts:struts'
+   api 'org.apache.myfaces.tomahawk:tomahawk'
+   api 'com.eaio.uuid:uuid'
+   api 'javax.validation:validation-api'
+   api 'org.apache.velocity:velocity'
+   api 'wsdl4j:wsdl4j'
+   api 'org.apache.ws.security:wss4j'
+   api 'woodstox:wstx-asl'
+   api 'xalan:xalan'
+   api 'xerces:xercesImpl'
+   api 'org.apache.xmlbeans:xmlbeans'
+   api 'org.apache.ws.xmlschema:xmlschema-core'
+   api 'xmlpull:xmlpull'
+   api 'com.thoughtworks.xstream:xstream'
+   api 'com.unifocus:logger-sdk'
+   api 'org.nibblesec:serialkiller'
+
+   api 'io.undertow:undertow-core'
+
+   api 'javax.cache:cache-api:1.1.1'
+   api 'org.lz4:lz4-java:1.6.0'
+   api 'org.gridgain:ignite-core:8.7.33'
+
+   api "com.unifocus:rms-security-services-admin-api:${rmsSecurityVersion}"
+
+   implementation "com.unifocus:uniportal-support-api-feature-toggles:${uniportalSupportVersion}"
+
+   testImplementation "com.unifocus:rms-security-domain:${rmsSecurityVersion}"
+
+   testImplementation 'com.unifocus:framework-spring-test'
+   testImplementation 'com.unifocus:framework-application-web'
+
+   testImplementation 'org.easytesting:fest-swing'
+   testImplementation 'org.hamcrest:hamcrest-all'
+   testImplementation 'org.mockito:mockito-core'
+   testImplementation 'org.powermock:powermock-api-mockito'
+   testImplementation 'org.powermock:powermock-mockito-release-full'
+   testImplementation 'org.uispec4j:uispec4j'
+   testImplementation 'io.takari.junit:takari-cpsuite'
+   testImplementation 'org.codehaus.groovy.modules.http-builder:http-builder'
+   testImplementation 'org.bouncycastle:bcprov-jdk15on'
+   testImplementation 'org.bouncycastle:bcpkix-jdk15on'
+}
+
+test {
+   include '**/*Test.class'
+   include '**/*Spec.class'
+
+   exclude '**/*Integration*Test.class'
+   exclude '**/*ResourceTest.class'
+   exclude '**/*DAOTest.class'
+   exclude '**/*EndToEndTest.class'
+   exclude '**/*FestSpec.class'
+   exclude '**/*FestTest.class'
+
+   beforeTest { descriptor ->
+      logger.lifecycle("Running test: " + descriptor)
+   }
+
+   minHeapSize = "2048m"
+   maxHeapSize = "4096m"
+
+   if (project.plugins.hasPlugin(JacocoPlugin)) {
+      jacoco {
+         excludes = ['com.jidesoft.*']
+      }
+   }
+}
+
+task integrationTest(type: Test) {
+   include '**/*IntegrationTest.class'
+
+   beforeTest { descriptor ->
+      logger.lifecycle("Running test: " + descriptor)
+   }
+
+   minHeapSize = "2048m"
+   maxHeapSize = "4096m"
+   forkEvery = 50
+   maxParallelForks = 2
+
+   if (project.plugins.hasPlugin(JacocoPlugin)) {
+      jacoco {
+         excludes = ['com.jidesoft.*']
+         destinationFile = file("$buildDir/jacoco/test-integ.exec")
+      }
+   }
+
+   group = "verification"
+}
+
+task allTest(type: Test) {
+   include '**/*Test.class'
+   include '**/*Spec.class'
+
+   exclude '**/*FestSpec.class'
+   exclude '**/*FestTest.class'
+
+   beforeTest { descriptor ->
+      logger.lifecycle("Running test: " + descriptor)
+   }
+
+   minHeapSize = "2048m"
+   maxHeapSize = "4096m"
+
+   group = "verification"
+}

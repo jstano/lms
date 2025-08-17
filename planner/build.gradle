@@ -1,0 +1,23 @@
+apply plugin: 'unifocus-java-module'
+
+dependencies {
+//   api 'com.unifocus:framework-datasources'
+//   api 'com.unifocus:framework-domain-module'
+//   api 'com.unifocus:framework-domain-data-access-impl-spring-data'
+//   api 'com.unifocus:framework-email'
+//   api 'com.unifocus:framework-encryption'
+//   api 'com.unifocus:framework-excel'
+//   api 'com.unifocus:framework-gensql'
+   api 'com.unifocus:framework-hibernate'
+//   api 'com.unifocus:framework-httpclient'
+   api 'com.unifocus:framework-jdbc'
+//   api 'com.unifocus:framework-services-impl'
+//   api 'com.unifocus:framework-services-web'
+//   api 'com.unifocus:framework-services-correlation'
+//   api 'com.unifocus:framework-servlet-impl'
+//   api 'com.unifocus:framework-spring-tx'
+   api 'org.objenesis:objenesis:3.4'
+   api 'org.apache.commons:commons-math:2.2'
+
+   testImplementation 'com.unifocus:framework-spring-test'
+}

@@ -1,0 +1,2 @@
+apply plugin: 'unifocus-application'
+apply plugin: 'unifocus-sonar'

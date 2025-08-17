@@ -1,0 +1,54 @@
+<PlannerLog>
+   <Job id="..." name="">
+      <Shift name="" startTime="" endTime="">
+         <Log date="">
+            <NonStaffStandards>
+               <Standard kbiName="" kbiValue="" definition="" totalWorkInMinutes="">
+                  8:00=45.2, 8:30=30.0, 9:00=30.0, 9:30=31
+               </Standard>
+               <Standard kbiName="" kbiValue="" definition="" totalWorkInMinutes="">
+                  8:00=20.0, 8:30=10.0, 9:00=20.0, 9:30=14
+               </Standard>
+            </NonStaffStandards>
+            <TotalArray>8:00=65.2, 8:30=40.0, 9:00=50.0, 9:30=45</TotalArray>
+            <Breaks>8:00=10, 8:30=20.0, 9:00=60.0, 9:30=30.0</Breaks>
+            <Bodies>8:00=1, 8:30=1, 9:00=2, 9:30=2</Bodies>
+            <BodiesWithMinCoverage>8:00=1, 8:30=1, 9:00=1, 9:30=1</BodiesWithMinCoverage>
+            <BodiesWithMaxCoverage>8:00=2, 8:30=2, 9:00=2, 9:30=2</BodiesWithMaxCoverage>
+            <Messages>
+               <Message>FlowPlan not found so time cannot be calculated for records</Message>
+            </Messages>
+
+            <StaffStandards>
+               <Standard kbiName="" kbiValue="" definition="" totalWorkInMinutes="">
+                  8:00=45.2, 8:30=30.0, 9:00=30.0, 9:30=31
+               </Standard>
+               <Standard kbiName="" kbiValue="" definition="" totalWorkInMinutes="">
+                  8:00=20.0, 8:30=10.0, 9:00=20.0, 9:30=14
+               </Standard>
+            </StaffStandards>
+            <TotalArray>8:00=65.2, 8:30=40.0, 9:00=50.0, 9:30=45</TotalArray>
+            <Breaks>8:00=10, 8:30=20.0, 9:00=60.0, 9:30=30.0</Breaks>
+            <Bodies>8:00=1, 8:30=1, 9:00=2, 9:30=2</Bodies>
+            <BodiesWithMinCoverage>8:00=1, 8:30=1, 9:00=1, 9:30=1</BodiesWithMinCoverage>
+            <BodiesWithMaxCoverage>8:00=2, 8:30=2, 9:00=2, 9:30=2</BodiesWithMaxCoverage>
+            <Messages>
+               <Message></Message>
+            </Messages>
+
+         </Log>
+      </Shift>
+   </Job>
+
+   <Job>
+      ....
+   </Job>
+   <WorkContent>
+      ...
+   </WorkContent>
+   <PlannedShifts>
+      ....
+   </PlannedShifts>
+
+
+</PlannerLog>
