@@ -32,7 +32,7 @@ public class RetentionCapacityUtilizationProvider {
 
       for (RevenueCenter revenueCenter : plannerModel.getForecastStructure().getRevenueCenters()) {
          for (RevenueCenterPeriod revenueCenterPeriod : revenueCenter.getRevenueCenterPeriods()) {
-            if (revenueCenterPeriod.getKbi().getId() == kbi.getId()) {
+            if (revenueCenterPeriod.getKbi().id() == kbi.id()) {
                for (RevenueCenterPeriodStandardSet revenueCenterPeriodStandardSet : revenueCenterPeriod.getRevenuePeriodStandardSetsForStandardSet(plannerModel.getStandardSet().getId())) {
                   RetentionCapacityUtilization result = findFromRevenueCenterPeriodStandardSet(revenueCenterPeriodStandardSet,
                                                                                                shiftDate,

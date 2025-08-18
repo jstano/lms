@@ -40,7 +40,7 @@ public class ForecastStructure {
 
       for (RevenueCenter revenueCenter : revenueCenters) {
          for (RevenueCenterPeriod revenueCenterPeriod : revenueCenter.getRevenueCenterPeriods()) {
-            if (revenueCenterPeriod.getKbi().getId() == kbi.getId()) {
+            if (revenueCenterPeriod.getKbi().id() == kbi.id()) {
                return Optional.of(revenueCenterPeriod);
             }
          }

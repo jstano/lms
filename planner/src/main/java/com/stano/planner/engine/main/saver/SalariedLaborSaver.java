@@ -20,7 +20,7 @@ public class SalariedLaborSaver {
 
       ExistingJobLaborData existingJobLaborData = plannerModel.getExistingJobLaborData(plannerModel.getCurrentAssignment().getId())
                                                               .orElseGet(() -> new ExistingJobLaborData(plannerModel.getCurrentAssignment().getId(),
-                                                                                                        Collections.EMPTY_LIST));
+                                                                                                        Collections.emptyList()));
 
       jobLaborDataListToSave.forEach(jld -> {
          JobLaborData jobLaborData = existingJobLaborData.getJobLaborData(jld.getDate()).orElseGet(() -> {

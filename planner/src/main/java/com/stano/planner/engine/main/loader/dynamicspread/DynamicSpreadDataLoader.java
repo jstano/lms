@@ -2,6 +2,7 @@ package com.stano.planner.engine.main.loader.dynamicspread;
 
 import com.stano.planner.engine.entities.DynamicSpreadValue;
 import com.stano.planner.engine.entities.KBI;
+import com.stano.planner.engine.entities.KbiId;
 import com.stano.planner.engine.entities.PeriodLength;
 import com.stano.planner.engine.entities.ValueType;
 import com.stano.planner.engine.main.PlannerModel;
@@ -31,15 +32,15 @@ public class DynamicSpreadDataLoader {
 
    private List<DynamicSpreadValue> getDynamicSpreadData(List<KBI> kbiList, PlannerModel plannerModel) {
 
-      List<Integer> kbiIds = kbiList.stream().map(KBI::getId).collect(Collectors.toList());
+      List<KbiId> kbiIds = kbiList.stream().map(KBI::id).collect(Collectors.toList());
 
       return dynamicSpreadValueDAO.findByKBIIdsAndDateRangeAndType(kbiIds, plannerModel.getDates(), getValueType(plannerModel));
    }
 
-   private Map<Integer, Map<LocalDate, List<Integer>>> populateDynamicSpreadData(List<DynamicSpreadValue> dynamicSpreadValues) {
+   private Map<KbiId, Map<LocalDate, List<Integer>>> populateDynamicSpreadData(List<DynamicSpreadValue> dynamicSpreadValues) {
 
       return dynamicSpreadValues.stream()
-                                .collect(Collectors.groupingBy(dsv -> dsv.getKbi().getId(),
+                                .collect(Collectors.groupingBy(dsv -> dsv.getKbi().id(),
                                                                Collectors.groupingBy(DynamicSpreadValue::getStatDate,
                                                                                      Collectors.collectingAndThen(Collectors.toList(),
                                                                                                                   this::convertDynamicSpreadsToPeriodList))));

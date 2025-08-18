@@ -18,7 +18,7 @@ public class TempFlowPatternLoader {
 
       plannerModel.setTempFlowPatternsByKBIId(
          tempFlowPatternDAO.getTempFlowPatternsForKBIIdsAndDateRange(plannerModel.getKBIIds(), plannerModel.getDates()).stream()
-                           .collect(Collectors.groupingBy(tfp -> tfp.getKbi().getId(),
+                           .collect(Collectors.groupingBy(tfp -> tfp.getKbi().id(),
                                                           (Collectors.toMap(TempFlowPattern::getDate, TempFlowPattern::getFlowPattern)))));
    }
 }

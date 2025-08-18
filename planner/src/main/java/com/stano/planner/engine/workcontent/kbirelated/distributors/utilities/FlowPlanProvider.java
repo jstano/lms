@@ -33,13 +33,13 @@ public class FlowPlanProvider {
       KBI kbi = shiftRelatedStandard.getKbi();
       Environment environment = plannerModel.getEnvironmentData().getEnvironmentForKBIAndDate(kbi, generatorParameters.getShiftDate());
       if (environment != null) {
-         return plannerModel.getEnvFlowPlanForKBIAndEnvironment(kbi.getId(), environment.getId());
+         return plannerModel.getEnvFlowPlanForKBIAndEnvironment(kbi.id(), environment.getId());
       }
       return Optional.empty();
    }
 
    private FlowPlan getKBIFlowPlan(GeneratorParameters generatorParameters, ShiftRelatedStandard shiftRelatedStandard) {
-      Optional<KBILaborConfig> kbiLaborConfig = generatorParameters.getPlannerModel().getKBILaborConfigForKBI(shiftRelatedStandard.getKbi().getId());
+      Optional<KBILaborConfig> kbiLaborConfig = generatorParameters.getPlannerModel().getKBILaborConfigForKBI(shiftRelatedStandard.getKbi().id());
       if (kbiLaborConfig.isPresent()) {
          if (generatorParameters.getPlannerModel().getPlannerMode() == PlannerMode.STANDARD) {
             return kbiLaborConfig.get().getActFlowPlan();

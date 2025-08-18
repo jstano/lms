@@ -38,19 +38,8 @@ public class LaborPlannerSaver implements PlannerSaver {
 
    @Override
    public List<WorkContent> saveWorkContent(PlannerModel plannerModel, List<WorkContent> workContentList) {
-
-      if (plannerModel.isCurrentAssignmentAnEventLaborJob()) {
-         workContentList = updateMatchedAndInsertNewLaborWorkContent(plannerModel, workContentList);
-      }
-      else {
-         workContentDAO.insertAll(workContentList);
-         workContentsToEvict.addAll(workContentList);
-      }
-      return workContentList;
-   }
-
-   private List<WorkContent> updateMatchedAndInsertNewLaborWorkContent(PlannerModel plannerModel, List<WorkContent> workContentList) {
-      workContentDAO.saveAll(workContentList);
+      workContentDAO.insertAll(workContentList);
+      workContentsToEvict.addAll(workContentList);
 
       return workContentList;
    }

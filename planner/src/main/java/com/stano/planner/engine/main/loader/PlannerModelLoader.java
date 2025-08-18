@@ -83,7 +83,6 @@ public class PlannerModelLoader {
 
       watsonSessionFactory.getCurrentSession().setDefaultReadOnly(false);
 
-      plannerModel.setSyncArrivalTime(propertyDataDAO.getValueAsBoolean(plannerModel.getProperty(), PropertyDataKey.syncArrivalTime, false));
       plannerModel.setAuditSystemPlannedShifts(propertyDataDAO.getValueAsBoolean(plannerModel.getProperty(), PropertyDataKey.systemPlannedShiftAudit, false));
 
       return plannerModel;
@@ -117,9 +116,9 @@ public class PlannerModelLoader {
       plannerModel.setMaxDurationMinutesForDynamicWork(loadMaxShiftForDynamicWork(plannerModel.getProperty()));
       plannerModel.setGeneratorMode(generateLaborDTO.getGeneratorMode());
       plannerModel.setCurrentSystemDate(calculateCurrentSystemDate(plannerModel.getProperty()));
-      plannerModel.setFlowAssuptionThreshold(propertyDataDAO.getValueAsInt(plannerModel.getProperty(),
-                                                                           PropertyDataKey.flowAssumptionThreshold,
-                                                                           (int)PropertyDataKey.flowAssumptionThreshold.getDefaultValue()));
+      plannerModel.setFlowAssumptionThreshold(propertyDataDAO.getValueAsInt(plannerModel.getProperty(),
+                                                                            PropertyDataKey.flowAssumptionThreshold,
+                                                                            (int)PropertyDataKey.flowAssumptionThreshold.getDefaultValue()));
       return plannerModel;
    }
 

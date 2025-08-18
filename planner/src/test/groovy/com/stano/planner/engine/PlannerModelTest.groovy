@@ -1,6 +1,28 @@
 package com.stano.planner.engine
 
 import com.stano.planner.engine.audit.WorkContentLogger
+import com.stano.planner.engine.entities.Assignment
+import com.stano.planner.engine.entities.AssignmentShift
+import com.stano.planner.engine.entities.DistributionMethod
+import com.stano.planner.engine.entities.FlowPattern
+import com.stano.planner.engine.entities.FlowPlan
+import com.stano.planner.engine.entities.KBI
+import com.stano.planner.engine.entities.KBILaborConfig
+import com.stano.planner.engine.entities.PlanType
+import com.stano.planner.engine.entities.PlannedShift
+import com.stano.planner.engine.entities.PlannedShiftWeightingCalculator
+import com.stano.planner.engine.entities.PlannedShiftWeightingCalculatorType
+import com.stano.planner.engine.entities.PlannerMode
+import com.stano.planner.engine.entities.PlannerSettings
+import com.stano.planner.engine.entities.ShiftRelatedStandard
+import com.stano.planner.engine.entities.SpreadStandard
+import com.stano.planner.engine.entities.StandardSet
+import com.stano.planner.engine.entities.Units
+import com.stano.planner.engine.entities.WorkContentLogArray
+import com.stano.planner.engine.entities.WorkContentLogArrayType
+import com.stano.planner.engine.entities.WorkContentLogDetail
+import com.stano.planner.engine.entities.WorkContentLogDetailArrayType
+import com.stano.planner.engine.entities.WorkType
 import com.stano.planner.engine.main.PlannerModel
 import com.stano.planner.engine.main.model.LaborStructure
 import com.stano.planner.engine.workcontent.kbirelated.KbiRelatedResults
@@ -9,35 +31,11 @@ import com.stano.planner.engine.workcontent.utlities.GeneratorParameters
 import com.unifocus.framework.daterange.ArbitraryDateRange
 import com.unifocus.framework.datetimerange.DateTimeRange
 import com.unifocus.framework.datetimerange.DateTimeRangeWithPeriodLength
-import com.stano.planner.engine.entities.DistributionMethod
-import com.stano.planner.engine.entities.PlanType
-import com.stano.planner.engine.entities.PlannedShiftWeightingCalculatorType
-import com.stano.planner.engine.entities.PlannerMode
-import com.stano.planner.engine.entities.Units
-import com.stano.planner.engine.entities.WorkType
-import com.stano.planner.engine.entities.Assignment
-import com.stano.planner.engine.entities.AssignmentShift
-import com.stano.planner.engine.entities.FlowPattern
-import com.stano.planner.engine.entities.FlowPlan
-import com.stano.planner.engine.entities.KBI
-import com.stano.planner.engine.entities.KBILaborConfig
-import com.stano.planner.engine.entities.PlannedShift
-import com.stano.planner.engine.entities.PlannedShiftWeightingCalculator
-import com.stano.planner.engine.entities.StandardSet
-import com.stano.planner.engine.entities.InheritedPlannerSettings
-import com.stano.planner.engine.entities.PlannerSettings
-import com.stano.planner.engine.entities.ShiftRelatedStandard
-import com.stano.planner.engine.entities.SpreadStandard
-import com.stano.planner.engine.entities.WorkContentLogArray
-import com.stano.planner.engine.entities.WorkContentLogArrayType
-import com.stano.planner.engine.entities.WorkContentLogDetail
-import com.stano.planner.engine.entities.WorkContentLogDetailArrayType
+import spock.lang.Specification
+
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
-import spock.lang.Specification
-
-import static com.stano.planner.engine.entities.StandardType.KBI_RELATED
 
 class PlannerModelTest extends Specification {
    def shiftDate = LocalDate.now()
@@ -451,37 +449,6 @@ class PlannerModelTest extends Specification {
          PlannedShiftWeightingCalculatorType.CONSTRAINED_WORK,
          PlannedShiftWeightingCalculatorType.TASK_PRIORITY,
          PlannedShiftWeightingCalculatorType.WORK_DURATION] as Set
-   }
-
-   def "returns correct value when asked if this is an event labor" () {
-      given: "a planner model"
-      def standardSet = new StandardSet(id :1)
-      def plannerModel = new PlannerModel(standardSet: standardSet)
-
-      and: "a labor structure with some event labor and non-event labor jobs in it"
-      def job1 = new Assignment(id: 1)
-      def job2 = new Assignment(id: 2)
-      def plannerSettings1 = new InheritedPlannerSettings(standardType: KBI_RELATED)
-      def plannerSettings2 = new InheritedPlannerSettings(standardType: KBI_RELATED)
-      plannerModel.laborStructure = new LaborStructure([job1, job2],
-                                                       [(job1.id) : [(standardSet.getId()) : plannerSettings1], (job2.id) : [(standardSet.getId()) : plannerSettings2]],
-                                                       [] as Map,
-                                                       [] as Map)
-
-      when:
-      plannerModel.currentAssignment = job1
-
-      then:
-      !plannerModel.isCurrentAssignmentAnEventLaborJob()
-
-      when:
-      plannerModel.currentAssignment = job2
-
-      then:
-      plannerModel.isCurrentAssignmentAnEventLaborJob()
-
-
-
    }
 
    def GeneratorParameters buildGeneratorParameters() {

@@ -1,11 +1,11 @@
 package com.stano.planner.engine.workcontent.utlities;
 
-import com.unifocus.framework.datetimerange.DateTimeRangeWithPeriodLength;
 import com.stano.planner.engine.entities.KBI;
+import com.stano.planner.engine.entities.KbiId;
 import com.stano.planner.engine.entities.PeriodLength;
+import com.unifocus.framework.datetimerange.DateTimeRangeWithPeriodLength;
 
 import java.time.LocalDate;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -14,9 +14,9 @@ import java.util.stream.IntStream;
 
 public class DynamicSpreadProvider {
 
-   private final Map<Integer, Map<LocalDate, List<Integer>>> dynamicSpreadValuesByKbiIdAndDate;
+   private final Map<KbiId, Map<LocalDate, List<Integer>>> dynamicSpreadValuesByKbiIdAndDate;
 
-   public DynamicSpreadProvider(Map<Integer, Map<LocalDate, List<Integer>>> dynamicSpreadValuesByKbiIdAndDate) {
+   public DynamicSpreadProvider(Map<KbiId, Map<LocalDate, List<Integer>>> dynamicSpreadValuesByKbiIdAndDate) {
 
       this.dynamicSpreadValuesByKbiIdAndDate = dynamicSpreadValuesByKbiIdAndDate;
    }
@@ -25,7 +25,7 @@ public class DynamicSpreadProvider {
                                           DateTimeRangeWithPeriodLength shiftDTRangeWithPeriodLength) {
 
       List<Integer> dynamicSpreadValues = null;
-      Map<LocalDate, List<Integer>> dynamicSpreadValuesByDate = dynamicSpreadValuesByKbiIdAndDate.get(kbi.getId());
+      Map<LocalDate, List<Integer>> dynamicSpreadValuesByDate = dynamicSpreadValuesByKbiIdAndDate.get(kbi.id());
       if (dynamicSpreadValuesByDate != null) {
          dynamicSpreadValues = getDynamicSpreadValues(dynamicSpreadValuesByDate, shiftDTRangeWithPeriodLength);
       }
